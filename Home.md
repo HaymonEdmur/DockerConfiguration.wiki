@@ -2,7 +2,7 @@
 
 ### Installation:
 Access Docker website and download only the binaries for Linux. This binary will be a compressed tar file. Extract this to
-/usr/local/sbin directory
+`/usr/local/sbin` directory
 
 Docker Daemon Configuration file:
 Default location /etc/docker/daemon.json Other file location can be specified by --config-file option
@@ -10,9 +10,9 @@ Default location /etc/docker/daemon.json Other file location can be specified by
 **/etc/docker/daemon.json**
 ```
 {
-   "pidfile"         : "/var/run/docker.pid",
-   "storage-driver"  : "overlay2",
-   "data-root"       : "/var/DockerData"
+   "pidfile"                 : "/var/run/docker.pid",
+   "storage-driver"          : "overlay2",
+   "data-root"               : "/var/DockerData"
 }
 ```
 |Parameter |Description |
@@ -21,3 +21,38 @@ Default location /etc/docker/daemon.json Other file location can be specified by
 | storage-driver | File System. Default is aufs. overlay2 is the latest which improves performance |
 | data-root      | Locally pulled images, volumes and related configuration storage for docker daemon default `/var/lib/docker` |
 
+### Systemd configurationn 
+Add `/usr/lib/systemd/system/docker.service`
+
+```
+[Unit]
+Description=Hemant's Docker daemon
+Requires=docker.socket
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/tmp
+ExecStart=/usr/local/sbin/dockerd
+
+[Install]
+WantedBy=multi-user.target
+
+```
+Add `/usr/lib/systemd/system/docker.socket`
+
+```
+[Unit]
+Description=Docker Socket for the API
+PartOf=docker.service
+
+[Socket]
+ListenStream=/var/run/docker.sock
+SocketMode=0660
+SocketUser=root
+#SocketGroup=docker ( use this group if required )
+
+[Install]
+WantedBy=sockets.target
+
+```
