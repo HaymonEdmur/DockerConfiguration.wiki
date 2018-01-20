@@ -12,7 +12,10 @@ Default location /etc/docker/daemon.json Other file location can be specified by
 {
    "pidfile"                 : "/var/run/docker.pid",
    "storage-driver"          : "overlay2",
+   # On unbuntu 17 
    "graph"                   : "/var/DockerData"
+   # On CentOS 7
+   "data-root"               : "/var/DockerData"
 }
 ```
 |Parameter |Description |
