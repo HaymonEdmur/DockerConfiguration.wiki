@@ -5,3 +5,6 @@ https://www.youtube.com/watch?v=nGSNULpHHZc
 https://www.youtube.com/watch?v=Js_140tDlVI
 ## Bridges on single Host and Overlay among Hosts
 https://www.youtube.com/watch?v=Yr6-2ddhLVo
+
+# Systemd unit file for Docker services
+https://coreos.com/os/docs/latest/getting-started-with-systemd.html
