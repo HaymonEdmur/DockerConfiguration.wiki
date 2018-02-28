@@ -15,7 +15,9 @@ Default location /etc/docker/daemon.json Other file location can be specified by
    # On unbuntu 17 
    "graph"                   : "/var/DockerData"
    # On CentOS 7
-   "data-root"               : "/var/DockerData"
+   "data-root"               : "/var/DockerData",
+   "hosts"                   : ["unix:///var/run/docker.sock", "tcp://0.0.0.0:2375"]
+
 }
 ```
 |Parameter |Description |
