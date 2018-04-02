@@ -15,3 +15,6 @@ https://coreos.com/os/docs/latest/getting-started-with-systemd.html
 
 # firewalld service port forwarding, masquerating, tcp/udp services enable/disable...
 https://www.youtube.com/watch?v=CSSfs3910zM
+
+# What is a VPN?
+https://www.youtube.com/watch?v=4BfL0UHrzDY
