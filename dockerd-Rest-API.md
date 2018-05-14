@@ -20,3 +20,7 @@ http://192.168.1.25:2375/v1.35/images/alpine/history
 ```
 curl -X DELETE -i 'http://192.168.1.25:2375/v1.35/images/alpine'
 ```
+## Volume listing
+```
+curl -X GET  'http://192.168.1.25:2375/v1.35/volumes'
+```
