@@ -106,3 +106,5 @@ Chain OUTPUT_direct (1 references)
 ```
 # iptables -t security -X BRAINTREE
 ```
+# How input packet is processed?
+![Packet Processing](Packet Processing)
