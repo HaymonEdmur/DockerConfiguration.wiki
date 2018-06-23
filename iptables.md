@@ -88,3 +88,21 @@ iptables -t security -L | grep -iw chain | awk '{print NR,$2}'
 6 OUTPUT_direct
 
 ```
+# How to add a new chain to a table?
+Following command adds a new rule to a security table 
+```
+# iptables -t security -N BRAINTREE
+
+# iptables -t security -L | grep -iw chain | awk '{print NR,$2}'
+Chain INPUT (policy ACCEPT)
+Chain FORWARD (policy ACCEPT)
+Chain OUTPUT (policy ACCEPT)
+Chain BRAINTREE (0 references)
+Chain FORWARD_direct (1 references)
+Chain INPUT_direct (1 references)
+Chain OUTPUT_direct (1 references)
+```
+# How to delete a chain into a table?
+```
+# iptables -t security -X BRAINTREE
+```
