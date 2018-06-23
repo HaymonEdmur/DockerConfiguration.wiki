@@ -103,6 +103,7 @@ Chain INPUT_direct (1 references)
 Chain OUTPUT_direct (1 references)
 ```
 # How to delete a chain into a table?
+By default a chain is added to filter table.
 ```
 # iptables -t security -X BRAINTREE
 ```
