@@ -18,6 +18,14 @@ else if ( packet ~ Rule2 ) then
 else 
      Policy = { ACCEPT, DROP, REJECT ... }
 ```
+These are 3 predefined chains in the filter table to which we can add rules for processing IP packets passing through those chains. These chains are:
+
+Chain | Description 
+--- | --- 
+**INPUT** | All packets destined for the host computer.
+**OUTPUT** | All packets originating from the host computer.
+**FORWARD** | All packets neither destined for nor originating from the host computer, but passing through (routed by) the host computer. This chain is used if you are using your computer as a router.
+
 # List of all chains in each table 
 ```
 # iptables -t filter -L | grep -iw chain | awk '{print NR,$2}'
