@@ -26,6 +26,8 @@ Chain | Description
 **OUTPUT** | All packets originating from the host computer.
 **FORWARD** | All packets neither destined for nor originating from the host computer, but passing through (routed by) the host computer. This chain is used if you are using your computer as a router.
 
+![iptables_small](https://user-images.githubusercontent.com/35385632/41823047-46d45228-77c7-11e8-9d1d-10c4f302a743.png)
+
 # List of all chains in each table 
 ```
 # iptables -t filter -L | grep -iw chain | awk '{print NR,$2}'
