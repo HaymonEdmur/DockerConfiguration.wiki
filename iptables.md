@@ -7,7 +7,7 @@ A table is added in kernel. User cannot add a new table by CLI. Following are th
 5. security 
 
 # Chains 
-A chain is an ordered set of rule. A rule can be inserted/deleted/appended to a chain. A user can add a new chain. 
+A chain is an ordered set of rules. A rule can be inserted/deleted/appended to a chain. A user can add a new chain. 
 ```
 Chain-X = { Rule1, Rule2, Rule3, ...., Policy }
 If ( packet ~ Rule1 ) then
