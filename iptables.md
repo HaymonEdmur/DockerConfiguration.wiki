@@ -138,6 +138,8 @@ num  target     prot opt source               destination
 2    DROP       tcp  --  anywhere             anywhere             tcp dpt:ssh
 
 ```
+# Tables and Chains processing flow
 
+![tables_chains](https://user-images.githubusercontent.com/35385632/41823115-20c71772-77c8-11e8-823f-937b1b30b72c.png)
 
  
