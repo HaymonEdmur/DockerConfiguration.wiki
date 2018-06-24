@@ -107,5 +107,27 @@ By default a chain is added to filter table.
 ```
 # iptables -t security -X BRAINTREE
 ```
-# How input packet is processed?
-![Packet Processing](Packet Processing)
+# How block SSH ?
+
+You want to allow SSH connection only from one Window server. All other servers should not get access to port 22 on Linux server. 
+***
+Server | IP Address | SSH Access | Linux Server IP
+--- | --- | --- | --- 
+`window server` | `192.168.1.16` | **All putty to connect Linux Server ** | `192.168.1.35`
+
+For this requirement we can add a new rule in **filter** table in ***INPUT*** chain. 
+```
+# iptables -t filter -A INPUT -s 192.168.1.16 -p tcp --dport 22 -j ACCEPT 
+
+# iptables -t filter -A INPUT -p tcp --dport 22 -j DROP 
+
+# iptables -t filter -L INPUT --line-number 
+Chain INPUT (policy ACCEPT)
+num  target     prot opt source               destination
+1    ACCEPT     tcp  --  192.168.1.16         anywhere             tcp dpt:ssh
+2    DROP       tcp  --  anywhere             anywhere             tcp dpt:ssh
+
+```
+
+
+ 
