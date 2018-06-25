@@ -165,9 +165,37 @@ Chain INPUT_direct (1 references)
 Chain OUTPUT_direct (1 references)
 ```
 # How to delete a chain into a table?
-By default a chain is added to filter table.
+By default a chain is accessed from a filter table.
+> A chain may be empty (without any rule). Following chain is any empty chain.
 ```
 # iptables -t security -X BRAINTREE
+```
+> Lets us add a chain to filter table with a rule and try to delete the chain
+```
+# iptables -N BRAINTREE
+
+# iptables -t filter -L | grep BRAINTREE
+Chain BRAINTREE (0 references)
+
+# iptables -A BRAINTREE -p tcp --dport 22 -j DROP
+
+# iptables -L BRAINTREE --line-numbers
+Chain BRAINTREE (0 references)
+num  target     prot opt source               destination
+1    DROP       tcp  --  anywhere             anywhere             tcp dpt:ssh
+
+# iptables -X BRAINTREE
+iptables: Directory not empty.
+
+```
+*  **Delete all rules from a chain before deleting a chain of a table.**
+```
+# iptables -D BRAINTREE 1
+# iptables -L BRAINTREE --line-numbers
+Chain BRAINTREE (0 references)
+num  target     prot opt source               destination
+# iptables -X BRAINTREE
+
 ```
 # How block SSH ?
 
