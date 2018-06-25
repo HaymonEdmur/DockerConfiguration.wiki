@@ -98,6 +98,58 @@ iptables -t security -L | grep -iw chain | awk '{print NR,$2}'
 6 OUTPUT_direct
 
 ```
+# How to check a table and its configuration?
+By default iptables access `filter` table. Use `-t` option to access a required table. Following example shows 
+all the chains in `mangle` table and its configuration. 
+```
+# iptables -t mangle -L | grep -w Chain
+Chain PREROUTING (policy ACCEPT)
+Chain INPUT (policy ACCEPT)
+Chain FORWARD (policy ACCEPT)
+Chain OUTPUT (policy ACCEPT)
+Chain POSTROUTING (policy ACCEPT)
+Chain FORWARD_direct (1 references)
+Chain INPUT_direct (1 references)
+Chain OUTPUT_direct (1 references)
+Chain POSTROUTING_direct (1 references)
+Chain PREROUTING_ZONES (1 references)
+Chain PREROUTING_ZONES_SOURCE (1 references)
+Chain PREROUTING_direct (1 references)
+Chain PRE_public (1 references)
+Chain PRE_public_allow (1 references)
+Chain PRE_public_deny (1 references)
+Chain PRE_public_log (1 references)
+
+# iptables -t mangle -S
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N FORWARD_direct
+-N INPUT_direct
+-N OUTPUT_direct
+-N POSTROUTING_direct
+-N PREROUTING_ZONES
+-N PREROUTING_ZONES_SOURCE
+-N PREROUTING_direct
+-N PRE_public
+-N PRE_public_allow
+-N PRE_public_deny
+-N PRE_public_log
+-A PREROUTING -j PREROUTING_direct
+-A PREROUTING -j PREROUTING_ZONES_SOURCE
+-A PREROUTING -j PREROUTING_ZONES
+-A INPUT -j INPUT_direct
+-A FORWARD -j FORWARD_direct
+-A OUTPUT -j OUTPUT_direct
+-A POSTROUTING -j POSTROUTING_direct
+-A PREROUTING_ZONES -g PRE_public
+-A PRE_public -j PRE_public_log
+-A PRE_public -j PRE_public_deny
+-A PRE_public -j PRE_public_allow
+
+```
 # How to add a new chain to a table?
 Following command adds a new rule to a security table 
 ```
