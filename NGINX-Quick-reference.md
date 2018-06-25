@@ -36,6 +36,7 @@ nginx -t
     location /site3 {
        # page = /var/www/site3/index.html
        # http://host:82/site3
+       # Shares root of server defined at the beginning /var/www
        index index.html;
     }
 }
