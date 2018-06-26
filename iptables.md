@@ -224,4 +224,21 @@ num  target     prot opt source               destination
 
 ![tables_chains_stream](https://user-images.githubusercontent.com/35385632/41823158-1acaa266-77c9-11e8-9482-7798c99b72cf.png)
 
+# AWS Docker configuration for iptables
+
+AWS EC2 adds following rules into **nat** table 
+```
+# iptables -t nat -S
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-N DOCKER
+-A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+-A OUTPUT ! -d 127.0.0.0/8 -m addrtype --dst-type LOCAL -j DOCKER
+-A POSTROUTING -s 172.17.0.0/16 ! -o docker0 -j MASQUERADE
+-A POSTROUTING -s 172.17.0.2/32 -d 172.17.0.2/32 -p tcp -m tcp --dport 80 -j MASQUERADE
+-A DOCKER -i docker0 -j RETURN
+-A DOCKER ! -i docker0 -p tcp -m tcp --dport 58080 -j DNAT --to-destination 172.17.0.2:80
+```
  
