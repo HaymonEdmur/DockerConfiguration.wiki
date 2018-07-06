@@ -18,3 +18,6 @@ https://www.youtube.com/watch?v=CSSfs3910zM
 
 # What is a VPN?
 https://www.youtube.com/watch?v=4BfL0UHrzDY
+
+# AWS CLI to create VPC/subnets/EC2...etc
+https://www.youtube.com/watch?v=v2GdoN4vCjY
