@@ -21,3 +21,6 @@ https://www.youtube.com/watch?v=4BfL0UHrzDY
 
 # AWS CLI to create VPC/subnets/EC2...etc
 https://www.youtube.com/watch?v=v2GdoN4vCjY
+
+# How to use systemd to mount a file system
+https://www.youtube.com/watch?v=N0QaX8TvkaM
