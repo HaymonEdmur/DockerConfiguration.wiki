@@ -14,6 +14,11 @@ spec:
   containers:
     - name: tomcat-container
       image: tomcat
+      env:
+        - name: DEMO_GREETING
+          value: "Hello from the environment"
+        - name: DEMO_FAREWELL
+          value: "Such a sweet sorrow"
       ports:
        - containerPort: 8080
          name: rest1
