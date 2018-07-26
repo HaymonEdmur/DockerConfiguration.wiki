@@ -34,7 +34,8 @@ metadata:
 spec:
   ports:
     - port: 8080
-      targetPort: 8080
+# rest1 is the name of port in Pod yaml file
+      targetPort: rest1
   type: NodePort
   selector:
       Environment: Development
