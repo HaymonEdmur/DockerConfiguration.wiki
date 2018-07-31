@@ -44,3 +44,33 @@ spec:
       State: Massachusetts
 
 ```
+# Pod with local volume 
+```
+kind: Pod
+apiVersion: v1
+metadata:
+  namespace: default
+  name: my-nginx-pod
+  labels:
+    app-region: production
+    app-name: FFMS
+spec:
+  volumes:
+    - name: my-html-pages
+      hostPath:
+        path: /tmp/my-pages
+  containers:
+    - name: my-nginx-engine
+      image: nginx:1.14
+      imagePullPolicy: IfNotPresent
+      resources:
+        limits:
+          memory: "20Mi"
+          cpu: "1"
+        requests:
+          memory: "10Mi"
+          cpu: "0.5"
+      volumeMounts:
+        - mountPath: /my-pages
+          name: my-html-pages
+```
