@@ -27,3 +27,7 @@ https://www.youtube.com/watch?v=v2GdoN4vCjY
 
 # How to use systemd to mount a file system
 https://www.youtube.com/watch?v=N0QaX8TvkaM
+
+# Kubernetes Network Policies ingress/egress
+> Inbound/Outbound traffic control among pods
+https://www.youtube.com/watch?v=3gGpMmYeEO8
