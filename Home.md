@@ -38,6 +38,7 @@ After=network.target
 [Service]
 Type=simple
 WorkingDirectory=/tmp
+Environment=PATH=/bin:/usr/sbin:/sbin:/var/DockerData/bin
 ExecStart=/usr/local/sbin/dockerd
 
 [Install]
