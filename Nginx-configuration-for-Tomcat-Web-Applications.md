@@ -14,6 +14,12 @@
   location / {
     proxy_pass http://BackendLinuxServer:####/;
   }
+  location /xxx {
+    proxy_pass http://<Classic-Load-Balancer>:#/zzzz
+  }
+  location /zzz {
+    proxy_pass http://<Application-Load-Balancer>:#/yyyy
+  }
 }
 ```
 > BackendLinuxServer can be EC2 instance or AWS internal load balancer 
