@@ -12,5 +12,6 @@ docker container run --rm -it \
                  --group-add 2000 \ # secondary group of 1000
                  --entrypoint "/bin/sh" \  ### OVER WRITE ENTRYPOINT in image. Very useful 
                  --volumes-from mytmp \  # mytmp is a container. We are sharing all its volume in this container.
+                 --privileged \ # Dangerous : Get full access to /dev of host. 
                  alpine:latest
 ```
